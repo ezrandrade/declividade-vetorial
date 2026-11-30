@@ -5,6 +5,8 @@ on:
     branches: [main]
     tags: ['v*']
   pull_request:
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -25,7 +27,7 @@ jobs:
           detect-secrets scan declividade_vetorial | python -c "import json,sys; r=json.load(sys.stdin)['results']; print(r); sys.exit(1 if r else 0)"
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v')
     needs: lint
     runs-on: ubuntu-latest
     steps:
@@ -33,7 +35,12 @@ jobs:
       - name: Empacotar
         id: pkg
         run: echo "zip=$(./scripts/package.sh)" >> "$GITHUB_OUTPUT"
-      - name: Publicar release no GitHub
+      - name: Publicar o ZIP na release do GitHub
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "${{ steps.pkg.outputs.zip }}" --title "$GITHUB_REF_NAME" --notes "Veja o changelog em declividade_vetorial/metadata.txt."
+          TAG: ${{ github.event.release.tag_name || github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "$TAG" \
+              --notes "Veja o changelog em declividade_vetorial/metadata.txt."
+          gh release upload "$TAG" "${{ steps.pkg.outputs.zip }}" --clobber
