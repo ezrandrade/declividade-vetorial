@@ -1,0 +1,23 @@
+[general]
+name=Declividade Vetorial
+qgisMinimumVersion=3.40
+qgisMaximumVersion=4.99
+description=Slope classes from a DEM as a clean vector map (Embrapa 1979, Crepani et al. 2001, Ross 1994, FAO 2006, Brazilian law, Jenks, quantiles, equal intervals or custom breaks).
+about=Computes slope (degrees or percent, GDAL/Horn) from a Digital Elevation Model, reclassifies it with established Brazilian and international slope class systems or with statistical breaks, removes isolated pixels (GDAL sieve) and vectorizes the result. Boundaries can be smoothed while preserving topology between classes (no gaps or overlaps), or kept pixel-based for area statistics. Output goes to GeoPackage (default), any OGR format or a temporary layer, styled automatically with the YlOrRd colour ramp. Runs as a Processing algorithm (progress bar, batch mode, models). User interface in Portuguese. No external dependencies: uses only GDAL, NumPy and GEOS shipped with QGIS.
+version=1.2.0
+author=AUTHOR_NAME
+email=AUTHOR_EMAIL
+homepage=https://github.com/ezrandrade/declividade-vetorial/blob/main/docs/MANUAL.md
+repository=https://github.com/ezrandrade/declividade-vetorial
+tracker=https://github.com/ezrandrade/declividade-vetorial/issues
+license=GPL-3.0-or-later
+category=Raster
+tags=slope,declividade,dem,mde,terrain,geomorphology,embrapa,crepani,fao,classification,vector,processing
+icon=icon.svg
+experimental=False
+deprecated=False
+hasProcessingProvider=yes
+changelog=
+    1.2.0 - Optional advanced parameters (number of classes, custom breaks, band); radio buttons for unit and result type; GDAL exception state restored after processing; temporary files always removed; help link to user manual.
+    1.1.0 - Topology-preserving boundary smoothing; stroke colour equal to fill colour; area-change report.
+    1.0.0 - First release.
