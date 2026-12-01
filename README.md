@@ -36,7 +36,7 @@ O comando acima gera `dist/declividade_vetorial-<versão>.zip` sem `__pycache__`
 arquivos ocultos.
 
 O GitHub Actions executa os mesmos verificadores do plugins.qgis.org em cada push: Flake8, Bandit e
-detect-secrets. Em cada tag `vX.Y.Z`, ele também publica o ZIP em *Releases*.
+detect-secrets. Ao publicar uma Release no GitHub, ele anexa o ZIP automaticamente.
 
 ## Licença
 [GNU GPL v3 ou posterior](LICENSE).
